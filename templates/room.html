@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Sala - Yo Nunca Nunca{% endblock %}
+
+{% block content %}
+<div class="room-container">
+    <!-- Header -->
+    <header class="room-header">
+        <div class="room-info">
+            <h1>Sala <span id="roomCodeDisplay"></span></h1>
+            <button id="copyRoomCode" class="btn btn-small">Copiar Código</button>
+        </div>
+        <div class="player-info">
+            <span id="playerNickname"></span>
+            <span id="playerRole" class="badge"></span>
+        </div>
+    </header>
+
+    <!-- Game Area -->
+    <div class="game-layout">
+        <!-- Left Sidebar - Players -->
+        <aside class="players-sidebar">
+            <h3>Jugadores <span id="playerCount">(0)</span></h3>
+            <div id="playersList"></div>
+
+            <!-- Host Controls -->
+            <div id="hostControls" class="host-controls" style="display: none;">
+                <button id="lockRoomBtn" class="btn btn-small">Cerrar Sala</button>
+                <button id="startGameBtn" class="btn btn-primary">Iniciar Juego</button>
+            </div>
+        </aside>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Waiting Screen -->
+            <div id="waitingScreen" class="waiting-screen">
+                <h2>Esperando jugadores...</h2>
+                <p>Comparte el código de sala con tus amigos</p>
+                <div class="room-code-large" id="roomCodeLarge"></div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="gameScreen" class="game-screen" style="display: none;">
+                <!-- Round Info -->
+                <div class="round-info">
+                    <div class="round-number">Ronda <span id="currentRound">1</span> de <span id="totalRounds">10</span></div>
+                    <div class="turn-info">Turno de: <strong id="currentPlayer"></strong></div>
+                </div>
+
+                <!-- Statement Display -->
+                <div id="statementDisplay" class="statement-display">
+                    <p id="statementText"></p>
+                </div>
+
+                <!-- Statement Input (for active player) -->
+                <div id="statementInput" class="statement-input" style="display: none;">
+                    <textarea id="statementTextarea" placeholder="Yo nunca nunca..." maxlength="200"></textarea>
+                    <button id="submitStatement" class="btn btn-primary">Enviar</button>
+                </div>
+
+                <!-- Response Buttons -->
+                <div id="responseButtons" class="response-buttons" style="display: none;">
+                    <button id="yesButton" class="btn btn-yes">Sí lo he hecho</button>
+                    <button id="noButton" class="btn btn-no">No lo he hecho</button>
+                </div>
+
+                <!-- Response Status -->
+                <div id="responseStatus" class="response-status"></div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="game-over-screen" style="display: none;">
+                <h2>¡Juego Terminado!</h2>
+                <div id="gameResults"></div>
+                <button id="newGameBtn" class="btn btn-primary">Nuevo Juego</button>
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Chat -->
+        <aside class="chat-sidebar">
+            <h3>Chat</h3>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Escribe un mensaje..." maxlength="200">
+                <button id="sendChatBtn" class="btn btn-small">Enviar</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modals -->
+    <div id="kickedModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Has sido expulsado</h2>
+            <p>El host te ha expulsado de la sala</p>
+            <button id="returnToLobby" class="btn btn-primary">Volver al Lobby</button>
+        </div>
+    </div>
+
+    <div id="connectionLostModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Conexión perdida</h2>
+            <p>Intentando reconectar<span class="dots">...</span></p>
+        </div>
+    </div>
+
+    <div id="errorMessage" class="error-message" style="display: none;"></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/p2p-manager.js"></script>
+<script src="/static/js/host-engine.js"></script>
+<script src="/static/js/guest-client.js"></script>
+<script src="/static/js/ui-manager.js"></script>
+<script src="/static/js/room.js"></script>
+{% endblock %}

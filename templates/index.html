@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Yo Nunca Nunca - Inicio{% endblock %}
+
+{% block content %}
+<div class="lobby-container">
+    <header class="lobby-header">
+        <h1>Yo Nunca Nunca</h1>
+        <p class="subtitle">Juego multijugador en tiempo real</p>
+    </header>
+
+    <div class="lobby-content">
+        <!-- Create Room Section -->
+        <div class="card">
+            <h2>Crear Sala</h2>
+            <form id="createRoomForm">
+                <div class="form-group">
+                    <label for="hostNickname">Tu Apodo</label>
+                    <input type="text" id="hostNickname" required maxlength="50" placeholder="Ingresa tu apodo">
+                </div>
+                <div class="form-group">
+                    <label for="roomName">Nombre de la Sala (opcional)</label>
+                    <input type="text" id="roomName" maxlength="100" placeholder="Sala de amigos">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="livesCount">Vidas</label>
+                        <select id="livesCount">
+                            <option value="3" selected>3 Vidas</option>
+                            <option value="4">4 Vidas</option>
+                            <option value="5">5 Vidas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="roundsCount">Rondas</label>
+                        <select id="roundsCount">
+                            <option value="5">5 Rondas</option>
+                            <option value="10" selected>10 Rondas</option>
+                            <option value="15">15 Rondas</option>
+                            <option value="20">20 Rondas</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Crear Sala</button>
+            </form>
+        </div>
+
+        <!-- Join Room Section -->
+        <div class="card">
+            <h2>Unirse a una Sala</h2>
+            <form id="joinRoomForm">
+                <div class="form-group">
+                    <label for="guestNickname">Tu Apodo</label>
+                    <input type="text" id="guestNickname" required maxlength="50" placeholder="Ingresa tu apodo">
+                </div>
+                <div class="form-group">
+                    <label for="roomCode">Código de Sala</label>
+                    <input type="text" id="roomCode" required pattern="[0-9]{6}" maxlength="6" placeholder="123456">
+                </div>
+                <button type="submit" class="btn btn-primary">Unirse</button>
+            </form>
+        </div>
+
+        <!-- Active Rooms List -->
+        <div class="card">
+            <h2>Salas Activas</h2>
+            <div id="roomsList">
+                <p class="loading">Cargando salas...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="errorMessage" class="error-message" style="display: none;"></div>
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/lobby.js"></script>
+{% endblock %}
